@@ -1,24 +1,22 @@
 "use client";
 
 import { PropsWithChildren, useMemo } from "react";
-import { WagmiProvider, createConfig, http } from "wagmi";
+import { WagmiProvider, http } from "wagmi";
 import { mainnet } from "wagmi/chains";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { getDefaultConfig, RainbowKitProvider, lightTheme, darkTheme } from "@rainbow-me/rainbowkit";
 
 const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID ?? "demo";
 
-const wagmiConfig = createConfig(
-  getDefaultConfig({
-    appName: "YieldQuest",
-    projectId,
-    chains: [mainnet],
-    transports: {
-      [mainnet.id]: http(),
-    },
-    ssr: true,
-  })
-);
+const wagmiConfig = getDefaultConfig({
+  appName: "YieldQuest",
+  projectId,
+  chains: [mainnet],
+  transports: {
+    [mainnet.id]: http(),
+  },
+  ssr: true,
+});
 
 export function WalletProvider({ children }: PropsWithChildren) {
   const queryClient = useMemo(() => new QueryClient(), []);
