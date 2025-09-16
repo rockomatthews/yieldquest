@@ -4,6 +4,7 @@ import "@fontsource-variable/roboto";
 import { CssBaseline, AppBar, Toolbar, Typography, Container } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import { muiTheme } from "@/theme/theme";
+import { TopNav } from "@/components/TopNav";
 
 export const metadata: Metadata = {
   title: "YieldQuest",
@@ -27,6 +28,7 @@ export default function RootLayout({
               </Typography>
             </Toolbar>
           </AppBar>
+          <TopNav />
           <Container component="main" sx={{ py: 4 }}>
             {children}
           </Container>
