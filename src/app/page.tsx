@@ -1,4 +1,6 @@
+"use client";
 import { Box, Button, Stack, Typography } from "@mui/material";
+import { ConnectButton } from "@rainbow-me/rainbowkit";
 
 export default function Home() {
   return (
@@ -11,8 +13,8 @@ export default function Home() {
           Gamified yield farming powered by Steer. Connect your wallet to begin the tutorial quest.
         </Typography>
       </Box>
-      <Stack direction="row" spacing={2}>
-        <Button variant="contained">Connect Wallet</Button>
+      <Stack direction="row" spacing={2} alignItems="center">
+        <ConnectButton />
         <Button variant="outlined">View Map</Button>
       </Stack>
     </Stack>
