@@ -14,15 +14,16 @@ export async function fetchTopPoolsByAPR(chainId: number, limit: number): Promis
     const url = `${STEER_API_BASE}/v1/pools?chainId=${chainId}&sort=apr&order=desc&limit=${limit}`;
     const res = await fetch(url, { next: { revalidate: 60 } });
     if (!res.ok) throw new Error(`Steer API error ${res.status}`);
-    const data = await res.json();
-    return (data?.pools || data || []).slice(0, limit).map((p: any, idx: number) => ({
+    const data: unknown = await res.json();
+    const pools = Array.isArray((data as any)?.pools) ? (data as any).pools : Array.isArray(data) ? (data as any) : [];
+    return pools.slice(0, limit).map((p: Record<string, unknown>, idx: number) => ({
       id: String(p.id ?? idx),
       name: p.name ?? `Pool #${idx + 1}`,
       chainId: p.chainId ?? chainId,
       apr: Number(p.apr ?? 0),
       address: p.address,
     }));
-  } catch (_) {
+  } catch {
     // Fallback placeholder pools
     return Array.from({ length: limit }).map((_, i) => ({
       id: `mock-${i + 1}`,

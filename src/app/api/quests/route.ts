@@ -10,7 +10,7 @@ export async function GET() {
       return NextResponse.json({ quests: data });
     }
     throw new Error("Supabase not configured");
-  } catch (_) {
+  } catch {
     return NextResponse.json({
       quests: [
         { id: "q1", title: "Stake any ETH pool", type: "daily", reward_xp: 25, active: true },

@@ -14,7 +14,7 @@ export async function GET() {
       return NextResponse.json({ leaderboard: data });
     }
     throw new Error("Supabase not configured");
-  } catch (_) {
+  } catch {
     return NextResponse.json({
       leaderboard: [
         { wallet: "0xabc...123", username: "Alice", xp: 1200, guild: "LiqWizards" },

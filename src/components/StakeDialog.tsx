@@ -16,7 +16,7 @@ type StakeDialogProps = {
 export function StakeDialog({ open, onClose, territoryName, apr }: StakeDialogProps) {
   const [amount, setAmount] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const { address, isConnected } = useAccount();
+  const { isConnected } = useAccount();
   const chainId = useChainId();
   const { switchChainAsync } = useSwitchChain();
   const { writeContractAsync, isPending } = useWriteContract();
@@ -41,8 +41,8 @@ export function StakeDialog({ open, onClose, territoryName, apr }: StakeDialogPr
         args: [parseEther(String(amount))],
       });
       onClose();
-    } catch (e: any) {
-      setError(e?.message || "Transaction failed");
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Transaction failed");
     }
   }
 
