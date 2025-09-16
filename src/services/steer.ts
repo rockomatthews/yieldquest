@@ -15,14 +15,26 @@ export async function fetchTopPoolsByAPR(chainId: number, limit: number): Promis
     const res = await fetch(url, { next: { revalidate: 60 } });
     if (!res.ok) throw new Error(`Steer API error ${res.status}`);
     const data: unknown = await res.json();
-    const pools = Array.isArray((data as any)?.pools) ? (data as any).pools : Array.isArray(data) ? (data as any) : [];
-    return pools.slice(0, limit).map((p: Record<string, unknown>, idx: number) => ({
-      id: String(p.id ?? idx),
-      name: p.name ?? `Pool #${idx + 1}`,
-      chainId: p.chainId ?? chainId,
-      apr: Number(p.apr ?? 0),
-      address: p.address,
-    }));
+
+    let poolsUnknown: unknown[] = [];
+    if (data && typeof data === "object" && Array.isArray((data as { pools?: unknown }).pools)) {
+      poolsUnknown = (data as { pools?: unknown[] }).pools ?? [];
+    } else if (Array.isArray(data)) {
+      poolsUnknown = data;
+    }
+
+    const pools = poolsUnknown
+      .filter((x): x is Record<string, unknown> => typeof x === "object" && x !== null)
+      .slice(0, limit)
+      .map((p, idx) => ({
+        id: String((p.id as string | number | undefined) ?? idx),
+        name: (p.name as string | undefined) ?? `Pool #${idx + 1}`,
+        chainId: (p.chainId as number | undefined) ?? chainId,
+        apr: Number((p.apr as number | string | undefined) ?? 0),
+        address: p.address as string | undefined,
+      }));
+
+    return pools;
   } catch {
     // Fallback placeholder pools
     return Array.from({ length: limit }).map((_, i) => ({
