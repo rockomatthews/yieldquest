@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Box, Typography, Grid, Paper, Stack } from "@mui/material";
+import { Box, Typography, Paper, Stack } from "@mui/material";
+import Grid from "@mui/material/Grid2";
 import { StakeDialog } from "@/components/StakeDialog";
 
 type Territory = {
@@ -24,7 +25,7 @@ export function HexMap() {
     <Box>
       <Grid container spacing={2}>
         {territories.map((t) => (
-          <Grid item key={t.id} xs={6} sm={4} md={3} lg={2}>
+          <Grid key={t.id} xs={6} sm={4} md={3} lg={2}>
             <Paper
               onClick={() => setSelected(t)}
               sx={{
