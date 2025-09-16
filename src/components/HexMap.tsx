@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Box, Dialog, DialogContent, DialogTitle, Button, Typography, Grid, Paper, Stack } from "@mui/material";
+import { Box, Typography, Grid, Paper, Stack } from "@mui/material";
+import { StakeDialog } from "@/components/StakeDialog";
 
 type Territory = {
   id: string;
@@ -42,18 +43,12 @@ export function HexMap() {
         ))}
       </Grid>
 
-      <Dialog open={!!selected} onClose={() => setSelected(null)} maxWidth="sm" fullWidth>
-        <DialogTitle>{selected?.name}</DialogTitle>
-        <DialogContent>
-          <Typography variant="body2" color="text.secondary" gutterBottom>
-            Estimated APR: {selected?.apr}%
-          </Typography>
-          <Stack direction="row" spacing={2}>
-            <Button variant="contained">Stake</Button>
-            <Button variant="outlined" onClick={() => setSelected(null)}>Close</Button>
-          </Stack>
-        </DialogContent>
-      </Dialog>
+      <StakeDialog
+        open={!!selected}
+        onClose={() => setSelected(null)}
+        territoryName={selected?.name || ""}
+        apr={selected?.apr}
+      />
     </Box>
   );
 }
