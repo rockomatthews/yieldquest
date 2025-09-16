@@ -2,7 +2,7 @@
 
 import { PropsWithChildren, useMemo } from "react";
 import { WagmiProvider, createConfig, http } from "wagmi";
-import { mainnet, arbitrum } from "wagmi/chains";
+import { mainnet } from "wagmi/chains";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { getDefaultConfig, RainbowKitProvider, lightTheme, darkTheme } from "@rainbow-me/rainbowkit";
 
@@ -12,10 +12,9 @@ const wagmiConfig = createConfig(
   getDefaultConfig({
     appName: "YieldQuest",
     projectId,
-    chains: [mainnet, arbitrum],
+    chains: [mainnet],
     transports: {
       [mainnet.id]: http(),
-      [arbitrum.id]: http(),
     },
     ssr: true,
   })

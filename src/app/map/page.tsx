@@ -1,6 +1,7 @@
 "use client";
 
 import { Card, CardContent, Typography } from "@mui/material";
+import { HexMap } from "@/components/HexMap";
 
 export default function MapPage() {
   return (
@@ -9,9 +10,7 @@ export default function MapPage() {
         <Typography variant="h5" gutterBottom>
           World Map
         </Typography>
-        <Typography color="text.secondary">
-          Hex map placeholder with 10 territories. Staking and capture coming next.
-        </Typography>
+        <HexMap />
       </CardContent>
     </Card>
   );
